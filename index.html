@@ -129,8 +129,6 @@ p{margin:0}
    </svg>
   </div>
 
-  <div class="say low" id="s1"><h2>Une petite oreille…</h2></div>
-  <div class="say low" id="s2"><h2>…puis une autre…</h2></div>
 
   <!-- finale -->
   <div class="layer" id="s4">
@@ -233,7 +231,7 @@ $('#front').innerHTML=
 
 /* scroll story */
 const story=$('#story'),el=id=>document.getElementById(id);
-const S={s0:el('s0'),s1:el('s1'),s2:el('s2'),s4:el('s4'),eL:el('earL'),eR:el('earR'),hd:el('head')};
+const S={s0:el('s0'),s4:el('s4'),eL:el('earL'),eR:el('earR'),hd:el('head')};
 const cl=x=>x<0?0:x>1?1:x;
 const ease=x=>x*x*(3-2*x);
 // visibility of a window [a,b] with fade length f; keep=true never fades out
@@ -244,13 +242,11 @@ const draw=()=>{ask=false;
  const r=story.getBoundingClientRect(),tot=r.height-innerHeight;
  const q=cl(-r.top/tot);if(q===p)return;p=q;
  const v0=1-ease(cl((q-.06)/.06));
- const v1=win(q,.12,.32,.06),v2=win(q,.32,.52,.06),v3=win(q,.52,.72,.06),v4=win(q,.72,1,.1,true);
+ const v3=win(q,.52,.72,.06),v4=win(q,.72,1,.1,true);
  set(S.s0,v0,`translateY(calc(-50% - ${(1-v0)*40}px))`);
- set(S.s1,v1,`translateY(${(1-v1)*24}px)`);
- set(S.s2,v2,`translateY(${(1-v2)*24}px)`);
- const eL=Math.max(v1,v3),eR=Math.max(v2,v3);
- set(S.eL,eL,`translate(${(1-v1)*-24*(v3>v1?0:1)}px,${(1-eL)*12}px)`);
- set(S.eR,eR,`translate(${(1-v2)*24*(v3>v2?0:1)}px,${(1-eR)*12}px)`);
+ const eL=win(q,.12,.72,.06),eR=win(q,.32,.72,.06);
+ set(S.eL,eL,`translateY(${(1-eL)*16}px)`);
+ set(S.eR,eR,`translateY(${(1-eR)*16}px)`);
  set(S.hd,v3,`translateY(${(1-v3)*30}px)`);
  set(S.s4,v4,`translateY(${(1-v4)*8}%)`);
  S.s4.style.pointerEvents=v4>.6?'auto':'none';
