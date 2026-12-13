@@ -19,8 +19,9 @@ p{margin:0}
 
 /* story: a tall track with a sticky stage */
 .story{height:720vh;height:720svh;position:relative}
-.stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#040a1c 0%,#0b1a3a 55%,#1a3a76 100%);isolation:isolate}
+.stage{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(#040a1c 0%,#0b1a3a 55%,#1a3a76 100%);isolation:isolate}
 .layer{position:absolute;inset:0;will-change:opacity,transform}
+.view{position:absolute;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:6}
 
 /* sky */
 .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
@@ -96,6 +97,7 @@ p{margin:0}
  <div class="stage" id="stage">
   <div class="layer" id="sky" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="view">
 
   <!-- scene 0 -->
   <div class="say mid" id="s0">
@@ -116,10 +118,12 @@ p{margin:0}
      <circle cx="100" cy="124" r="82" fill="url(#halo)"/>
      <circle cx="100" cy="124" r="56" fill="url(#ink)" stroke="#f2c66d" stroke-opacity=".55" stroke-width="1.2"/>
      <g id="hat">
-      <path d="M58 92C70 50 120 34 150 56C162 66 168 84 166 98C150 82 128 76 100 80C84 82 70 86 58 92Z" fill="var(--red)"/>
-      <path d="M150 56C162 66 168 84 166 98C158 90 150 85 140 82C146 74 150 66 150 56Z" fill="var(--red2)"/>
-      <path d="M52 96C70 80 130 72 162 92C166 95 166 103 160 104C130 86 76 90 58 106C52 108 48 100 52 96Z" fill="#fff"/>
-      <circle cx="168" cy="102" r="11" fill="#fff"/>
+      <path d="M53 88C56 56 80 30 116 26C144 23 164 40 170 64L158 70C152 54 142 44 128 44C138 56 144 66 147 76Z" fill="var(--red)"/>
+      <path d="M128 44C142 44 152 54 158 70L170 64C166 50 158 40 146 34C136 32 128 36 124 42C130 52 140 64 147 76C142 64 136 52 128 44Z" fill="var(--red2)"/>
+      <rect x="48" y="79" width="104" height="21" rx="10.5" fill="#fff" transform="rotate(-8 100 90)"/>
+      <rect x="48" y="93" width="104" height="7" rx="3.5" fill="#dde4f2" transform="rotate(-8 100 90)"/>
+      <circle cx="166" cy="70" r="11" fill="#fff"/>
+      <circle cx="169" cy="73" r="6" fill="#dde4f2"/>
      </g>
     </g>
    </svg>
@@ -127,7 +131,6 @@ p{margin:0}
 
   <div class="say low" id="s1"><h2>Une petite oreille…</h2></div>
   <div class="say low" id="s2"><h2>…puis une autre…</h2></div>
-  <div class="say low" id="s3"><h2>Vous l'avez reconnu ?<br><em>Il vous attend.</em></h2></div>
 
   <!-- finale -->
   <div class="layer" id="s4">
@@ -137,8 +140,8 @@ p{margin:0}
    </div>
    <div class="castle" aria-hidden="true">
     <svg viewBox="300 150 600 650" preserveAspectRatio="xMidYMax meet">
-     <path d="M-1500 640Q100 560 430 615T1000 590T2700 610V900H-1500Z" fill="#1a3772"/>
-     <path d="M-1500 668Q250 620 560 650T1150 640T2700 650V900H-1500Z" fill="#244a8c"/>
+     <path d="M-1500 640Q100 560 430 615T1000 590T2700 610V1600H-1500Z" fill="#1a3772"/>
+     <path d="M-1500 668Q250 620 560 650T1150 640T2700 650V1600H-1500Z" fill="#244a8c"/>
     </svg>
     <svg id="castle" viewBox="300 150 600 650" preserveAspectRatio="xMidYMax meet"></svg>
     <svg id="front" viewBox="300 150 600 650" preserveAspectRatio="xMidYMax meet"></svg>
@@ -187,6 +190,7 @@ p{margin:0}
     <p class="sign">Joyeux Noël !</p>
    </div>
   </div>
+  </div>
  </div>
 </div>
 
@@ -224,12 +228,12 @@ const pine=(x,b,s)=>{let o=`<rect x="${x-s*.06}" y="${b-s*.55}" width="${s*.12}"
   o+=`<path d="M${x-w/2} ${y+h}L${x} ${y}L${x} ${y+h}Z" fill="var(--pine)"/><path d="M${x} ${y}L${x+w/2} ${y+h}L${x} ${y+h}Z" fill="var(--pine2)"/><path d="M${x} ${y}L${x-w*.17} ${y+h*.3}L${x+w*.17} ${y+h*.3}Z" fill="#fff"/>`});
  return o};
 $('#front').innerHTML=
- `<path d="M-1500 702Q300 672 600 694T2700 690V900H-1500Z" fill="#c9d6ee"/><path d="M-1500 722Q200 698 620 716T2700 712V900H-1500Z" fill="#eef3fb"/>`+
+ `<path d="M-1500 702Q300 672 600 694T2700 690V1600H-1500Z" fill="#c9d6ee"/><path d="M-1500 722Q200 698 620 716T2700 712V1600H-1500Z" fill="#eef3fb"/>`+
  [[-600,760,120],[-300,770,150],[60,770,130],[150,790,170],[330,760,90],[372,782,60],[850,778,110],[905,792,70],[1050,790,170],[1200,770,130],[1500,770,150],[1800,760,120]].map(([x,b,s])=>pine(x,b,s)).join('');
 
 /* scroll story */
 const story=$('#story'),el=id=>document.getElementById(id);
-const S={s0:el('s0'),s1:el('s1'),s2:el('s2'),s3:el('s3'),s4:el('s4'),eL:el('earL'),eR:el('earR'),hd:el('head')};
+const S={s0:el('s0'),s1:el('s1'),s2:el('s2'),s4:el('s4'),eL:el('earL'),eR:el('earR'),hd:el('head')};
 const cl=x=>x<0?0:x>1?1:x;
 const ease=x=>x*x*(3-2*x);
 // visibility of a window [a,b] with fade length f; keep=true never fades out
@@ -244,7 +248,6 @@ const draw=()=>{ask=false;
  set(S.s0,v0,`translateY(calc(-50% - ${(1-v0)*40}px))`);
  set(S.s1,v1,`translateY(${(1-v1)*24}px)`);
  set(S.s2,v2,`translateY(${(1-v2)*24}px)`);
- set(S.s3,v3,`translateY(${(1-v3)*24}px)`);
  const eL=Math.max(v1,v3),eR=Math.max(v2,v3);
  set(S.eL,eL,`translate(${(1-v1)*-24*(v3>v1?0:1)}px,${(1-eL)*12}px)`);
  set(S.eR,eR,`translate(${(1-v2)*24*(v3>v2?0:1)}px,${(1-eR)*12}px)`);
